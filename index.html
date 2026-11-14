@@ -148,6 +148,30 @@
   .row .ko{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
   .copy{margin-top:6px;font-size:12px;font-weight:700;color:var(--navy);background:#fff;border:0;border-radius:999px;padding:5px 12px;cursor:pointer;font-family:inherit}
 
+  /* ===== Máy đang sẵn ở quán ===== */
+  #maysan{scroll-margin-top:14px}
+  .stock-note{font-size:12.5px;color:var(--muted);margin:-4px 0 12px}
+  .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-family:inherit;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .stock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+  .item .ph{position:relative;border:0;padding:0;background:#E9EEF7;cursor:zoom-in;display:block}
+  .item .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .item .tag{position:absolute;top:8px;left:8px;font-size:10.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--red);color:#fff}
+  .item .tag.used{background:var(--navy)}
+  .item .bd{padding:10px 11px 11px;display:flex;flex-direction:column;gap:3px;flex:1}
+  .item b{font-size:14px;font-weight:800;line-height:1.25;color:var(--ink)}
+  .item p{font-size:12px;color:var(--muted);line-height:1.4}
+  .item .pr{margin-top:auto;padding-top:5px;font-size:15px;font-weight:900;color:var(--red)}
+  .item .pr.ask{font-size:13px;color:var(--navy)}
+  .item .ask-btn{display:block;margin-top:7px;text-align:center;padding:8px 6px;border-radius:10px;background:#E6F0FF;color:#0068FF;font-size:12.5px;font-weight:800}
+  .stock:not(.all) .item.extra{display:none}
+  .stock-more{display:block;width:100%;margin-top:10px;padding:12px;border-radius:14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+  .stock.all + .stock-more{display:none}
+  .stock-fb{display:block;margin-top:10px;text-align:center;font-size:13px;font-weight:700;color:var(--blue)}
+
   /* ===== Gia hạn SIM ===== */
   #giahansim{scroll-margin-top:14px}
   .sim-hero{position:relative;overflow:hidden;border-radius:var(--radius);padding:18px;color:#fff;background:linear-gradient(135deg,var(--blue) 0%,var(--navy) 100%)}
@@ -251,6 +275,13 @@
       <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </a>
 
+    <!-- MÁY ĐANG SẴN: cuộn xuống phần #maysan -->
+    <a class="cta" href="#maysan">
+      <span class="ic map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3" stroke-linecap="round"/></svg></span>
+      <span class="txt"><b>Máy đang sẵn ở quán</b><small>iPhone · iPad · MacBook · Laptop</small></span>
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+    </a>
+
     <!-- GIA HẠN SIM: cuộn xuống phần #giahansim -->
     <a class="cta" href="#giahansim">
       <span class="badge">Rinh quà</span>
@@ -283,6 +314,94 @@
       <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </a>
   </nav>
+
+  <!-- ===== Máy đang sẵn ở quán (lấy từ bài đăng Fanpage, cập nhật 15/11/2026) =====
+       Thêm máy: chép 1 khối <article class="item" data-cat="iphone|ipad|laptop"> và đổi ảnh / chữ.
+       Máy thứ 7 trở đi thêm class "extra" để ẩn sau nút "Xem thêm". Bán rồi thì xoá khối đó. -->
+  <section class="reveal" id="maysan">
+    <h2 class="h2">Máy đang sẵn ở quán</h2>
+    <p class="stock-note">Máy về và đi nhanh, nhắn shop để kiểm tra còn hàng và báo giá chính xác.</p>
+    <div class="tabs" role="tablist">
+      <button type="button" class="on" data-f="all">Tất cả</button>
+      <button type="button" data-f="iphone">iPhone</button>
+      <button type="button" data-f="ipad">iPad</button>
+      <button type="button" data-f="laptop">Laptop</button>
+    </div>
+    <div class="stock" id="stock">
+      <article class="item" data-cat="iphone">
+        <button class="ph" type="button" data-zoom="media/stock/ip18pm-lot.webp"><img src="media/stock/ip18pm-lot.webp" alt="Lô iPhone 18 Pro Max mới tại Lê Đức Mobile" loading="lazy"><span class="tag">Mới</span></button>
+        <div class="bd"><b>iPhone 18 Pro Max</b><p>256GB – 512GB · máy mới, đủ màu</p><span class="pr">Từ 20xxk₩</span>
+        <a class="ask-btn" href="https://zaloapp.com/qr/p/fxbf7w9ybm7s" target="_blank" rel="noopener" data-qr="media/zalo-qr.webp" data-cap="Quét mã QR bằng Zalo để hỏi máy">Nhắn Zalo hỏi máy</a></div>
+      </article>
+      <article class="item" data-cat="iphone">
+        <button class="ph" type="button" data-zoom="media/stock/ip18pm-xanh.webp"><img src="media/stock/ip18pm-xanh.webp" alt="iPhone 18 Pro Max xanh" loading="lazy"><span class="tag used">Lướt</span></button>
+        <div class="bd"><b>iPhone 18 Pro Max Xanh</b><p>256GB · pin 100%, sạc 21 lần · còn bảo hành gần 1 năm</p><span class="pr ask">Ib báo giá</span>
+        <a class="ask-btn" href="https://zaloapp.com/qr/p/fxbf7w9ybm7s" target="_blank" rel="noopener" data-qr="media/zalo-qr.webp" data-cap="Quét mã QR bằng Zalo để hỏi máy">Nhắn Zalo hỏi máy</a></div>
+      </article>
+      <article class="item" data-cat="iphone">
+        <button class="ph" type="button" data-zoom="media/stock/ip17pm-new.webp"><img src="media/stock/ip17pm-new.webp" alt="iPhone 17 Pro Max 256GB mới" loading="lazy"><span class="tag">Mới</span></button>
+        <div class="bd"><b>iPhone 17 Pro Max</b><p>256GB · hàng về số lượng nhiều</p><span class="pr">18xxk₩</span>
+        <a class="ask-btn" href="https://zaloapp.com/qr/p/fxbf7w9ybm7s" target="_blank" rel="noopener" data-qr="media/zalo-qr.webp" data-cap="Quét mã QR bằng Zalo để hỏi máy">Nhắn Zalo hỏi máy</a></div>
+      </article>
+      <article class="item" data-cat="iphone">
+        <button class="ph" type="button" data-zoom="media/stock/ip17pm-a.webp"><img src="media/stock/ip17pm-a.webp" alt="iPhone 17 Pro Max 256GB pin 100%" loading="lazy"><span class="tag used">Lướt</span></button>
+        <div class="bd"><b>iPhone 17 Pro Max</b><p>256GB · pin 100%, phụ kiện full · BH chính hãng tới T5/2027</p><span class="pr ask">Ib báo giá</span>
+        <a class="ask-btn" href="https://zaloapp.com/qr/p/fxbf7w9ybm7s" target="_blank" rel="noopener" data-qr="media/zalo-qr.webp" data-cap="Quét mã QR bằng Zalo để hỏi máy">Nhắn Zalo hỏi máy</a></div>
+      </article>
+      <article class="item" data-cat="iphone">
+        <button class="ph" type="button" data-zoom="media/stock/ip16pm.webp"><img src="media/stock/ip16pm.webp" alt="iPhone 16 Pro Max vàng sa mạc" loading="lazy"><span class="tag used">Lướt</span></button>
+        <div class="bd"><b>iPhone 16 Pro Max</b><p>Vàng sa mạc · pin zin 97% · full phụ kiện, BH 6 tháng</p><span class="pr">Từ 1xxxk₩</span>
+        <a class="ask-btn" href="https://zaloapp.com/qr/p/fxbf7w9ybm7s" target="_blank" rel="noopener" data-qr="media/zalo-qr.webp" data-cap="Quét mã QR bằng Zalo để hỏi máy">Nhắn Zalo hỏi máy</a></div>
+      </article>
+      <article class="item" data-cat="iphone">
+        <button class="ph" type="button" data-zoom="media/stock/ip16plus.webp"><img src="media/stock/ip16plus.webp" alt="iPhone 16 Plus hồng" loading="lazy"><span class="tag used">Lướt</span></button>
+        <div class="bd"><b>iPhone 16 Plus Hồng</b><p>Pin 9x% · máy đẹp, không vết xước</p><span class="pr ask">Ib báo giá</span>
+        <a class="ask-btn" href="https://zaloapp.com/qr/p/fxbf7w9ybm7s" target="_blank" rel="noopener" data-qr="media/zalo-qr.webp" data-cap="Quét mã QR bằng Zalo để hỏi máy">Nhắn Zalo hỏi máy</a></div>
+      </article>
+      <article class="item extra" data-cat="iphone">
+        <button class="ph" type="button" data-zoom="media/stock/ip13.webp"><img src="media/stock/ip13.webp" alt="iPhone 13 256GB hồng" loading="lazy"><span class="tag used">Lướt</span></button>
+        <div class="bd"><b>iPhone 13 Hồng</b><p>256GB · không vết xước · tặng đủ phụ kiện, BH 6 tháng</p><span class="pr">5xxk₩</span>
+        <a class="ask-btn" href="https://zaloapp.com/qr/p/fxbf7w9ybm7s" target="_blank" rel="noopener" data-qr="media/zalo-qr.webp" data-cap="Quét mã QR bằng Zalo để hỏi máy">Nhắn Zalo hỏi máy</a></div>
+      </article>
+      <article class="item extra" data-cat="ipad">
+        <button class="ph" type="button" data-zoom="media/stock/ipadpro-m1.webp"><img src="media/stock/ipadpro-m1.webp" alt="iPad Pro M1 256GB bản SIM" loading="lazy"><span class="tag used">Combo</span></button>
+        <div class="bd"><b>iPad Pro M1 256GB</b><p>Bản SIM · combo kèm Apple Pencil 2</p><span class="pr">Lẻ iPad từ 8xxk₩</span>
+        <a class="ask-btn" href="https://zaloapp.com/qr/p/fxbf7w9ybm7s" target="_blank" rel="noopener" data-qr="media/zalo-qr.webp" data-cap="Quét mã QR bằng Zalo để hỏi máy">Nhắn Zalo hỏi máy</a></div>
+      </article>
+      <article class="item extra" data-cat="ipad">
+        <button class="ph" type="button" data-zoom="media/stock/ipadpro-2020.webp"><img src="media/stock/ipadpro-2020.webp" alt="iPad Pro 2020 256GB" loading="lazy"><span class="tag used">Combo</span></button>
+        <div class="bd"><b>iPad Pro 2020 256GB</b><p>Bạc / Xám · combo kèm Apple Pencil 2</p><span class="pr">Lẻ iPad từ 6xxk₩</span>
+        <a class="ask-btn" href="https://zaloapp.com/qr/p/fxbf7w9ybm7s" target="_blank" rel="noopener" data-qr="media/zalo-qr.webp" data-cap="Quét mã QR bằng Zalo để hỏi máy">Nhắn Zalo hỏi máy</a></div>
+      </article>
+      <article class="item extra" data-cat="ipad">
+        <button class="ph" type="button" data-zoom="media/stock/ipad-gen11.webp"><img src="media/stock/ipad-gen11.webp" alt="iPad Gen 11" loading="lazy"><span class="tag">Mới</span></button>
+        <div class="bd"><b>iPad Gen 11</b><p>Tặng đầy đủ phụ kiện · bảo hành 1 năm</p><span class="pr">6xxk₩</span>
+        <a class="ask-btn" href="https://zaloapp.com/qr/p/fxbf7w9ybm7s" target="_blank" rel="noopener" data-qr="media/zalo-qr.webp" data-cap="Quét mã QR bằng Zalo để hỏi máy">Nhắn Zalo hỏi máy</a></div>
+      </article>
+      <article class="item extra" data-cat="laptop">
+        <button class="ph" type="button" data-zoom="media/stock/mba-m4.webp"><img src="media/stock/mba-m4.webp" alt="MacBook Air M4" loading="lazy"><span class="tag used">Sẵn</span></button>
+        <div class="bd"><b>MacBook Air M4</b><p>16GB / 256GB · màu xanh</p><span class="pr ask">Ib báo giá</span>
+        <a class="ask-btn" href="https://zaloapp.com/qr/p/fxbf7w9ybm7s" target="_blank" rel="noopener" data-qr="media/zalo-qr.webp" data-cap="Quét mã QR bằng Zalo để hỏi máy">Nhắn Zalo hỏi máy</a></div>
+      </article>
+      <article class="item extra" data-cat="laptop">
+        <button class="ph" type="button" data-zoom="media/stock/mbp16-m1pro.webp"><img src="media/stock/mbp16-m1pro.webp" alt="MacBook Pro 16 inch M1 Pro" loading="lazy"><span class="tag used">Lướt</span></button>
+        <div class="bd"><b>MacBook Pro 16" M1 Pro</b><p>16GB / 512GB · pin zin, mới sạc 44 lần</p><span class="pr ask">Ib báo giá</span>
+        <a class="ask-btn" href="https://zaloapp.com/qr/p/fxbf7w9ybm7s" target="_blank" rel="noopener" data-qr="media/zalo-qr.webp" data-cap="Quét mã QR bằng Zalo để hỏi máy">Nhắn Zalo hỏi máy</a></div>
+      </article>
+      <article class="item extra" data-cat="laptop">
+        <button class="ph" type="button" data-zoom="media/stock/mbp14-m1pro.webp"><img src="media/stock/mbp14-m1pro.webp" alt="MacBook Pro 14 inch M1 Pro" loading="lazy"><span class="tag used">Lướt</span></button>
+        <div class="bd"><b>MacBook Pro 14" M1 Pro</b><p>32GB / 512GB · sạc hơn 100 lần, pin tốt</p><span class="pr ask">Ib báo giá</span>
+        <a class="ask-btn" href="https://zaloapp.com/qr/p/fxbf7w9ybm7s" target="_blank" rel="noopener" data-qr="media/zalo-qr.webp" data-cap="Quét mã QR bằng Zalo để hỏi máy">Nhắn Zalo hỏi máy</a></div>
+      </article>
+      <article class="item extra" data-cat="laptop">
+        <button class="ph" type="button" data-zoom="media/stock/hp-elitebook.webp"><img src="media/stock/hp-elitebook.webp" alt="HP EliteBook x360 1040 G8" loading="lazy"><span class="tag used">Lướt</span></button>
+        <div class="bd"><b>HP EliteBook x360 1040 G8</b><p>i5-1145G7 · 16GB / 256GB · màn cảm ứng gập 360°</p><span class="pr">650k₩</span>
+        <a class="ask-btn" href="https://zaloapp.com/qr/p/fxbf7w9ybm7s" target="_blank" rel="noopener" data-qr="media/zalo-qr.webp" data-cap="Quét mã QR bằng Zalo để hỏi máy">Nhắn Zalo hỏi máy</a></div>
+      </article>
+    </div>
+    <button class="stock-more" id="stockMore" type="button">Xem thêm 8 máy</button>
+    <a class="stock-fb" href="https://www.facebook.com/share/19wU834hyV/" target="_blank" rel="noopener">Xem máy mới nhất trên Fanpage →</a>
+  </section>
 
   <!-- ===== Gia hạn SIM (giá và quà lấy từ 2 poster media/sim-plans.webp, media/sim-gifts.webp) ===== -->
   <section class="reveal" id="giahansim">
@@ -477,6 +596,18 @@
   }
   modal.addEventListener('click',function(e){ if(e.target!==mImg) modal.classList.remove('open'); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') modal.classList.remove('open'); });
+
+  // Máy đang sẵn: lọc theo loại + xem thêm
+  var stock=document.getElementById('stock');
+  document.getElementById('stockMore').addEventListener('click',function(){ stock.classList.add('all'); });
+  document.querySelectorAll('.tabs button').forEach(function(t){
+    t.addEventListener('click',function(){
+      var f=t.dataset.f;
+      document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===t)});
+      if(f!=='all') stock.classList.add('all');
+      stock.querySelectorAll('.item').forEach(function(it){ it.style.display=(f==='all'||it.dataset.cat===f)?'':'none'; });
+    });
+  });
 
   // Xem thêm ảnh
   document.getElementById('showMore').addEventListener('click',function(){ document.querySelector('.gallery').classList.add('all'); });
